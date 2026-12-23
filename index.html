@@ -38,6 +38,23 @@
 .host-instagram svg{width:22px}
 .host-instagram:hover{color:#fffaf2;background:#214438}
 @media(max-width:800px){#host{display:block;max-width:560px}#host img{display:block;width:min(100%,345px);margin:0 auto 30px}#host h2{margin:14px 0 18px}#host p{margin-bottom:18px}}
+
+#voices{max-width:1240px}
+.voice-window{overflow:hidden;margin:26px auto 6px;padding:10px 0 20px;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.voice-track,.voice-set{display:flex;width:max-content}
+.voice-track{animation:voices-left 84s linear infinite}
+.voice-set{gap:20px;padding-right:20px}
+.voice-set article{width:clamp(280px,30vw,380px);max-width:76vw;padding:26px;border:1px solid #e5d9bf;border-radius:18px;background:#fffef9;text-align:left;box-shadow:0 7px 14px #4835150a}
+.voice-set h3{color:#906428;margin:0 0 12px;font-size:20px;display:flex;align-items:center;gap:12px}
+.voice-set h3:before{content:'“';color:#c39b55;font:46px/1 Georgia;height:26px}
+.voice-set blockquote{margin:0;color:#485b51;line-height:1.9}
+@keyframes voices-left{to{transform:translateX(-50%)}}
+.voice-toggle{font:inherit;font-size:15px;color:#285442;background:transparent;border:1px solid #c4cebb;border-radius:30px;padding:6px 18px;cursor:pointer}
+.voice-toggle:hover{background:#f0f3eb}
+#voices.paused .voice-track{animation-play-state:paused}
+@media(hover:hover){.voice-window:hover .voice-track{animation-play-state:paused}}
+@media(max-width:600px){.voice-set article{padding:20px}.voice-track{animation-duration:72s}}
+@media(prefers-reduced-motion:reduce){.voice-track{animation:none}.voice-window{overflow-x:auto;mask-image:none}.voice-toggle,.voice-set[aria-hidden]{display:none}}
 </style>
 <style>
 header{position:relative;z-index:3}
@@ -138,11 +155,26 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.ope
 <div class="row plans"><article><div class="cover" aria-hidden="true"></div><strong>NT$777</strong><h3>線上小聚</h3>4 次線上小聚</article><article><div class="cover" aria-hidden="true"></div><strong>NT$888</strong><h3>小聚＋引導式書寫包</h3>含 4 次小聚。雪倫將教練式對話中的啟發性提問融入書寫練習，陪你在一問一答之間，慢慢釐清自己的感受與需要。</article><article><div class="cover" aria-hidden="true"></div><strong>NT$2,222</strong><h3>小聚＋書寫包＋<wbr>遠距靈氣祝福</h3>含 4 次小聚與引導式書寫，每週另有一次遠距臼井靈氣祝福。</article></div>
 <strong>每期扣除成本後，將收益的 10% 捐給非營利組織。</strong></section></div>
 <section id="voices"><div class="en">VOICES</div><h2>夥伴回饋</h2><p>每個人的留白方式都不一樣，你可以慢慢找到適合自己的節奏。</p>
-<div class="row highlights">
+<div class="voice-window"><div class="voice-track"><div class="voice-set">
 <article><h3>整理一個抽屜</h3><blockquote>「我做了整理抽屜，我發現擱置久了真的很亂，所以那次確實感覺到還好有來。」</blockquote></article>
 <article><h3>讀完一本書</h3><blockquote>「看完了一本書，要我在平日看完一本書是不可能的。」</blockquote></article>
 <article><h3>聽見身體的提醒</h3><blockquote>「透過身體掃描，讓我注意到身體的緊繃、疲憊或其他感覺。」</blockquote></article>
-</div><details class="more"><summary>更多夥伴回饋</summary><div class="row highlights"><article><blockquote>「這幾週都是看書，當我看到有興趣的主題時，就覺得還好有這個時間可以繼續閱讀下去。」</blockquote></article><article><blockquote>「很喜歡身體掃描環節，幫助我把注意力帶回自己，更容易進入留白時間。」</blockquote></article><article><blockquote>「比較能暫時放下手機與訊息，開始做一些平常想做、卻一直擱著的事。」</blockquote></article></div></details></section>
+<article><h3>延續閱讀的興趣</h3><blockquote>「這幾週都是看書，當我看到有興趣的主題時，就覺得還好有這個時間可以繼續閱讀下去。」</blockquote></article>
+<article><h3>把注意力帶回自己</h3><blockquote>「很喜歡身體掃描環節，幫助我把注意力帶回自己，更容易進入留白時間。」</blockquote></article>
+<article><h3>為想做的事留時間</h3><blockquote>「比較能暫時放下手機與訊息，開始做一些平常想做、卻一直擱著的事。」</blockquote></article>
+</div></div></div>
+<button type="button" class="voice-toggle">Ⅱ　暫停輪播</button>
+<script>
+(()=>{
+ const section=document.querySelector('#voices');
+ const set=section.querySelector('.voice-set');
+ const copy=set.cloneNode(true);
+ copy.setAttribute('aria-hidden','true');
+ set.after(copy);
+ const toggle=section.querySelector('.voice-toggle');
+ toggle.onclick=()=>{toggle.textContent=section.classList.toggle('paused')?'▶　繼續輪播':'Ⅱ　暫停輪播'};
+})();
+</script></section>
 <section id="faq"><div class="en">FAQ</div><h2>常見問題</h2>
 <details><summary>沒有閱讀、書寫或冥想習慣，也可以參加嗎？</summary><p>可以。你不需要事先準備，也不用替自己訂目標。跟著雪倫做幾次呼吸，再決定今天想怎麼度過這段時間就好。</p></details>
 <details><summary>Me Time 可以做哪些事？可以什麼都不做嗎？</summary><p>可以什麼都不做。放下手機後，你可以翻幾頁書、寫寫心情、整理一個抽屜，或只是坐著喝茶、望向窗外。</p></details>
