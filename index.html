@@ -86,13 +86,13 @@ header,.hero,section{width:91%}
 </style>
 <style>
 .intro small{font-size:14px;max-width:425px;margin-top:14px;line-height:1.75}
-#faq{max-width:760px;border-top:1px solid #dfd5bf}
+#faq{max-width:840px}#faq details:first-of-type{border-top:1px solid #dfd5bf}#faq summary,#faq p{font-size:clamp(16px,1.35vw,19px)}
 #faq details{text-align:left;border-bottom:1px solid #dfd5bf}
 #faq h2{margin-bottom:30px}
 #faq summary{list-style:none;cursor:pointer;font-weight:600;display:flex;gap:16px;justify-content:space-between;padding:20px 0;align-items:center;line-height:1.65}
 #faq summary::-webkit-details-marker{display:none}
 #faq summary:after{content:"＋";color:#976b30;font-size:20px}
-#faq details[open] summary:after{content:"−"}
+#faq details[open] summary:after{content:"×"}
 #faq p{margin:0 26px 20px 0}
 .highlights{text-align:left}
 .highlights blockquote{margin:10px 0;color:#485b51}
@@ -146,7 +146,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.ope
 <section id="faq"><div class="en">FAQ</div><h2>常見問題</h2>
 <details><summary>沒有閱讀、書寫或冥想習慣，也可以參加嗎？</summary><p>可以。你不需要事先準備，也不用替自己訂目標。跟著雪倫做幾次呼吸，再決定今天想怎麼度過這段時間就好。</p></details>
 <details><summary>Me Time 可以做哪些事？可以什麼都不做嗎？</summary><p>可以什麼都不做。放下手機後，你可以翻幾頁書、寫寫心情、整理一個抽屜，或只是坐著喝茶、望向窗外。</p></details>
-<details><summary>如果某一次無法參加，怎麼辦？</summary><p>小聚不提供補課或回放。建議你在報名後，先把 4 次小聚的時間記在行事曆上，為自己留好每週的這一小時。</p></details>
+<details><summary>如果有一次無法準時上線，怎麼辦？</summary><p>留白小聚是每週一起上線的共伴時光，不提供補課或錄影回放。鼓勵你在報名後，先在行事曆裡留出 4 次小聚的時間。若有一週真的趕不上，也可以找個方便的時刻，為自己留一點安靜的時間。</p></details>
 <details><summary>登記意願後，就一定要正式報名嗎？</summary><p>不用。登記時無須付款。收到雪倫的 Email 後，你可以先確認梯次與時間，再決定是否正式報名。</p></details>
 </section><div class="paper"><section id="join" style="text-align:center"><div class="en">JOIN US</div><h2>參與意願登記</h2>
 <p>每梯次共 4 週，每週一次。請勾選所有方便的平日晚間時段，勾選結果僅供安排梯次參考。</p>
